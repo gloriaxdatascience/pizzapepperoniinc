@@ -1,27 +1,34 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?> <!-- Declares the XML version and encoding -->
 
-<?import javafx.scene.control.*?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.*?> <!-- Imports JavaFX control components like Button, TextField -->
+<?import javafx.geometry.Insets?> <!-- Imports Insets for padding -->
+<?import javafx.scene.layout.VBox?> <!-- Imports VBox layout for vertical layout -->
+<?import javafx.scene.layout.HBox?> <!-- Imports HBox layout for horizontal layout -->
+<?import javafx.scene.text.Text?> <!-- Imports Text for displaying text -->
 
 <VBox alignment="TOP_CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.demo1.HelloController">
-    <padding>
+      fx:controller="com.example.demo1.HelloController"><!-- VBox is a container for vertical layout. -->
+    <padding> <!-- Padding around the VBox content -->
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
 
     <!-- Create an HBox to put buttons in the same line -->
-    <HBox spacing="10.0" alignment="CENTER">
+    <HBox spacing="10.0" alignment="CENTER"> <!-- Create an HBox to put buttons in the same line -->
         <Button text="Enter your monthly pizza budget: " onAction="#onHelloButtonClick"/>
         <Button text="Enter the cost of your latest pizza crime: " onAction="#onSecondButtonClick"/>
 
     </HBox>
 
-    <TextField fx:id="inputField" promptText="Enter your saving goal..." />
+    <Button fx:id="myButton" text="History" onAction="#secondScreenButton"/>
+
+    <TextField fx:id="inputField" promptText="Enter your saving goal..." /> <!-- TextField for user input with a prompt text -->
+
     <Text fx:id="monthlyBudgetText" text="Your monthly budget: " style="-fx-font-size: 16px; -fx-fill: blue;" />
+    <!-- Text displaying "Your monthly budget" with styling -->
 
     <Text fx:id="monthlyExpensesText" text="Your monthly expenses: " style="-fx-font-size: 16px; -fx-fill: blue;" />
+    <!-- Text displaying "Your monthly expenses" with styling -->
+
+    <Label fx:id="financiallyResponsibleStatus" text=" " style="-fx-font-size: 16px;" />
 
 </VBox>
