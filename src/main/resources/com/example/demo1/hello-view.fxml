@@ -3,19 +3,25 @@
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Text?>
 
-<?import javafx.scene.control.Button?>
 <VBox alignment="TOP_CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.example.demo1.HelloController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Set the budget: " onAction="#onHelloButtonClick"/>
+    <!-- Create an HBox to put buttons in the same line -->
+    <HBox spacing="10.0" alignment="CENTER">
+        <Button text="Enter your monthly pizza budget: " onAction="#onHelloButtonClick"/>
+        <Button text="Enter the cost of your latest pizza crime: " onAction="#onSecondButtonClick"/>
+
+    </HBox>
 
     <TextField fx:id="inputField" promptText="Enter your saving goal..." />
+    <Text fx:id="monthlyBudgetText" text="Your monthly budget: " style="-fx-font-size: 16px; -fx-fill: blue;" />
 
-    <Button text="blabla" onAction="#onSecondButtonClick"/>
+    <Text fx:id="monthlyExpensesText" text="Your monthly expenses: " style="-fx-font-size: 16px; -fx-fill: blue;" />
 
 </VBox>
