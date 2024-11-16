@@ -12,15 +12,5 @@
     </padding>
 
     <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Button text="Set the budget: " onAction="#onHelloButtonClick"/>
 </VBox>
-
-<!-- <VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.demo1.HelloController">
-<padding>
-    <Insets bottom="10.0" left="20.0" right="20.0" top="30.0"/>
-</padding>
-
-<Label fx:id="addTransactionText"/>
-<Button text="Set the budget" onAction="#onSetthebudgetButtonClick"/>
-</VBox> -->

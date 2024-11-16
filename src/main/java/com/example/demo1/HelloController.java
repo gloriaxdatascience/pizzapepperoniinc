@@ -14,15 +14,4 @@ public class HelloController {
 
 
     }
-
-/*    @FXML
-    private Label addTransactionText;
-
-    @FXML
-    protected void onSetthebudgetButtonClick() {
-
-        addTransactionText.setText("How would you like to save?");
-
-
-    }  */
 }
