@@ -3,10 +3,9 @@ package com.example.demo1;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 
 public class HelloController {
-    @FXML
-    private Label welcomeText;
 
     @FXML
     private Label secondButtonText;
@@ -15,15 +14,24 @@ public class HelloController {
     private TextField inputField;
 
     @FXML
+    private Text monthlyBudgetText;
+
+    @FXML
     protected void onHelloButtonClick() {
 
         String userInput = inputField.getText();
-        welcomeText.setText("What are you saving for?");
+        int monthlyBudget = Integer.parseInt(userInput);
+        monthlyBudgetText.setText("Your monthly budget: " + monthlyBudget);
     }
+
+    @FXML
+    private Text monthlyExpensesText;
 
     @FXML
     protected void onSecondButtonClick() {
 
-      //  secondButtonText.setText("This is the second button");
+        String userInput = inputField.getText();
+        int monthlyExpenses = Integer.parseInt(userInput);
+        monthlyExpensesText.setText("Your monthly Expenses: " + monthlyExpenses);
     }
 }
