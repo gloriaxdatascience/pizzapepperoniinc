@@ -26,17 +26,20 @@ public class HelloController {
     @FXML
     private Label financiallyResponsibleStatus;
 
-    private double monthlyBudget = 0;
-    private double monthlyExpenses = 0;
+    @FXML
+    private Label BalanceLabel;
+
+    private double monthlyBudget;
+    private double monthlyExpenses;
 
 
 
     @FXML
-    protected void onHelloButtonClick() {
+    protected void onHelloButtonClick() { //The function of the first Button
 
         try {
-            String userInput = inputField.getText();
-            double monthlyBudget = Double.parseDouble(userInput);
+            String userInput = inputField.getText(); //Get the data from the user input
+            monthlyBudget = Double.parseDouble(userInput); //Conversion from String to Double
             monthlyBudgetText.setText("Your monthly budget: " + monthlyBudget);
         } catch(NumberFormatException e){
             monthlyBudgetText.setText("Invalid input. Please enter a valid number.");
@@ -54,9 +57,15 @@ public class HelloController {
             monthlyExpenses += oneExpense;
             monthlyExpensesText.setText("Your monthly Expenses: " + monthlyExpenses);
 
-            if (monthlyBudget < monthlyExpenses) {
+            double balanceDouble = monthlyBudget - monthlyExpenses;
+            BalanceLabel.setText("Your Balance: "+ balanceDouble);
+
+            if (monthlyBudget > monthlyExpenses) {
                 financiallyResponsibleStatus.setText("Good Job");
                 financiallyResponsibleStatus.setStyle("-fx-text-fill: green;");
+            } else if(monthlyBudget == monthlyExpenses) {
+                financiallyResponsibleStatus.setText("Breaking even.");
+                financiallyResponsibleStatus.setStyle("-fx-text-fill: black;");
             } else {
                 financiallyResponsibleStatus.setText("No Good Job");
                 financiallyResponsibleStatus.setStyle("-fx-text-fill: red;");
@@ -68,12 +77,11 @@ public class HelloController {
     }
 
 
-
     @FXML
     private Button myButton;
     public void secondScreenButton() throws IOException {
         // Load the FXML for the second screen
-        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("screen2.fxml"));
+        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("second_screen.fxml"));
         Scene secondScene = new Scene(loader.load());
 
         // Get the stage from the current scene

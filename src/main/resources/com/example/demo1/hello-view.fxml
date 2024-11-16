@@ -19,15 +19,17 @@
 
     </HBox>
 
-    <Button fx:id="myButton" text="History" onAction="#secondScreenButton"/>
+    <Button fx:id="myButton" text="Pizza Blessing" onAction="#secondScreenButton"/>
 
-    <TextField fx:id="inputField" promptText="Enter your saving goal..." /> <!-- TextField for user input with a prompt text -->
+    <TextField fx:id="inputField" promptText="Enter the amount of money in Euros" /> <!-- TextField for user input with a prompt text -->
 
     <Text fx:id="monthlyBudgetText" text="Your monthly budget: " style="-fx-font-size: 16px; -fx-fill: blue;" />
     <!-- Text displaying "Your monthly budget" with styling -->
 
     <Text fx:id="monthlyExpensesText" text="Your monthly expenses: " style="-fx-font-size: 16px; -fx-fill: blue;" />
     <!-- Text displaying "Your monthly expenses" with styling -->
+
+    <Label fx:id="BalanceLabel" text="Your Balance: " style="-fx-font-size: 32px;" />
 
     <Label fx:id="financiallyResponsibleStatus" text=" " style="-fx-font-size: 16px;" />
 

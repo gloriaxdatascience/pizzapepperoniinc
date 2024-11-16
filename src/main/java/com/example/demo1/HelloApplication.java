@@ -11,7 +11,7 @@ public class HelloApplication extends Application { // Main application class
     @Override
     public void start(Stage stage) throws IOException { // Override start method from Application
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml")); // Load FXML file
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240); // Create scene from loaded FXML and set size
+        Scene scene = new Scene(fxmlLoader.load(), 500, 600); // Create scene from loaded FXML and set size
         stage.setTitle("Save for Pizza"); // Set application window title
         stage.setScene(scene);// Set the scene for the stage
         stage.show();// Show the application window

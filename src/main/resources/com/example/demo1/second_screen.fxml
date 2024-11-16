@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.demo1.second_screenController"
+            prefHeight="500.0" prefWidth="600.0">
+
+    <Button fx:id="myButton" text="Go Back" onAction="#goBack"/>
+
+   <Label text="               You will eat some really nice pizza next week." style="-fx-font-size: 16px;" />
+
+
+
+</AnchorPane>
