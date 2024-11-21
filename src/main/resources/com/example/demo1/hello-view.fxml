@@ -19,7 +19,7 @@
 
     </HBox>
 
-    <Button fx:id="myButton" text="Pizza Blessing" onAction="#secondScreenButton"/>
+    <Button fx:id="myButton" text="History" onAction="#secondScreenButton"/>
 
     <TextField fx:id="inputField" promptText="Enter the amount of money in Euros" /> <!-- TextField for user input with a prompt text -->
 

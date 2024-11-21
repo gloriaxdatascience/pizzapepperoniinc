@@ -10,8 +10,7 @@
       prefHeight="500.0" prefWidth="600.0"
       spacing="20.0">
 
-    <Label text="You will eat some really nice pizza next week."
-           style="-fx-font-size: 16px;" />
+    <TextArea fx:id="historyArea" editable="false" prefWidth="300" prefHeight="200" style="-fx-font-size: 32px;"/>
 
     <Button fx:id="myButton" text="Go Back" onAction="#goBack"/>
 

@@ -5,6 +5,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.scene.control.Label;
 import java.io.IOException;
+import java.util.LinkedList;
+import java.util.List;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -31,6 +33,8 @@ public class HelloController {
 
     private double monthlyBudget;
     private double monthlyExpenses;
+
+    private final LinkedList<String> inputHistory = new LinkedList<>();
 
 
 
@@ -71,11 +75,23 @@ public class HelloController {
                 financiallyResponsibleStatus.setStyle("-fx-text-fill: red;");
             }
 
+            updateInputHistory(userInput);
+
         } catch (NumberFormatException e) {
             monthlyExpensesText.setText("Invalid input. Please enter a valid number.");
         }
     }
 
+    private void updateInputHistory(String input) {
+        if (inputHistory.size() == 10) {
+            inputHistory.removeFirst();
+        }
+        inputHistory.add(input);
+    }
+
+    public List<String> getInputHistory() {
+        return inputHistory;
+    }
 
     @FXML
     private Button myButton;
@@ -83,6 +99,9 @@ public class HelloController {
         // Load the FXML for the second screen
         FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("second_screen.fxml"));
         Scene secondScene = new Scene(loader.load());
+
+        second_screenController controller = loader.getController();
+        controller.setInputHistory(inputHistory);
 
         // Get the stage from the current scene
         Stage stage = (Stage) this.myButton.getScene().getWindow();
