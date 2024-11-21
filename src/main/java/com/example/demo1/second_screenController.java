@@ -1,8 +1,8 @@
 package com.example.demo1;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.Button; // Button to return to the main screen
+import javafx.scene.control.TextArea;// TextArea to display the input history
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -13,33 +13,41 @@ import java.util.List;
 public class second_screenController {
 
     @FXML
-    private Button myButton;
+    private Button myButton;// Button to go back to the main screen (hello-view)
 
     @FXML
     private TextArea historyArea; // Use a TextArea to display the history
 
-    private List<String> inputHistory;
+    private List<String> inputHistory;// List to store the input history passed from the main screen
 
+    // This method is triggered when the user clicks the 'Go Back' button
     @FXML
     private void goBack() throws IOException {
+        // Load the FXML for the first (main) screen (hello-view.fxml)
         FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene firstScene = new Scene(loader.load());
+        Scene firstScene = new Scene(loader.load());// Create a scene for the first screen
+
+        // Get the current stage (window) and set the new scene (main screen)
         Stage stage = (Stage) myButton.getScene().getWindow();
-        stage.setScene(firstScene);
+        stage.setScene(firstScene);// Switch to the main screen
     }
 
+    // Setter method to receive the input history list from the main screen controller
     public void setInputHistory(List<String> inputHistory) {
-        this.inputHistory = inputHistory;
-        updateHistoryDisplay();
+        this.inputHistory = inputHistory;// Store the input history
+        updateHistoryDisplay();// Update the TextArea with the input history
     }
 
+    // This method updates the TextArea to display the input history
     private void updateHistoryDisplay() {
+        // Check if the input history is not null and not empty
         if (inputHistory != null && !inputHistory.isEmpty()) {
-            StringBuilder historyBuilder = new StringBuilder("Last 10 Inputs:\n");
+            StringBuilder historyBuilder = new StringBuilder("Last 10 Inputs:\n");// Start the history text
+            // Iterate through the input history and append each input to the history string
             for (String input : inputHistory) {
-                historyBuilder.append(input).append("\n");
+                historyBuilder.append(input).append("\n");// Add each input followed by a newline
             }
-            historyArea.setText(historyBuilder.toString());
+            historyArea.setText(historyBuilder.toString());// Display the formatted history in the TextArea
         }
     }
 }

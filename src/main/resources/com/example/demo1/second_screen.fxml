@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -7,8 +8,10 @@
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.example.demo1.second_screenController"
       alignment="CENTER"
-      prefHeight="500.0" prefWidth="600.0"
+
+        prefHeight="500.0" prefWidth="600.0"
       spacing="20.0">
+
 
     <TextArea fx:id="historyArea" editable="false" prefWidth="300" prefHeight="200" style="-fx-font-size: 32px;"/>
 
